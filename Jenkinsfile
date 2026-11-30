@@ -1,14 +1,14 @@
 pipeline {
 			agent {
 					label {
-							label 'built-in'
+							label 'slave-3'
 							customWorkspace '/mnt/deploy'
 						}
 			}
 			
-			triggers {
-						githubPush()
-			}
+			//triggers {
+					//	githubPush()
+			//}
 			
 			stages {
 				
@@ -23,8 +23,8 @@ pipeline {
 				stage ('deploy') {
 						
 						steps {
-							sh 'cp index.html /var/www/html'
-							sh 'chmod -R 777 /var/www/html'
+							sh 'sudo cp index.html /var/www/html'
+							sh 'sudo chmod -R 777 /var/www/html'
 						}
 				}
 			}
